@@ -46,9 +46,6 @@
       : `<div class="press reveal" style="--rd:${i * 90}ms">${inner}</div>`;
   }).join('');
 
-  $('#gallery').innerHTML = D.galeria.map((g, i) => `
-    <div class="g reveal" style="--rd:${i % 4 * 70}ms" data-c="${esc(g.categoria)}">${g.img ? `<img src="${esc(g.img)}" alt="" loading="lazy">` : ph('Rellenar foto')}</div>`).join('');
-
   const baseMsg = 'Hola Santa Chileno, quiero cotizar disponibilidad para un evento.';
   $('#waFloat').href = wa(baseMsg);
   $('#cWa').href = wa(baseMsg); $('#cTel').textContent = D.telefono;
@@ -150,17 +147,6 @@
       vid.src = URL.createObjectURL(b); vid.currentTime = t; if (playing) vid.play();
     }).catch(() => {});
   }, { rootMargin: '600px' }).observe(vid);
-
-  /* ---------- Galería (filtros) ---------- */
-  $('#chips').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    $$('.chip').forEach(c => c.classList.toggle('on', c === b));
-    $$('.g').forEach((g, i) => {
-      const show = b.dataset.f === 'todos' || g.dataset.c === b.dataset.f;
-      g.classList.toggle('hide', !show); g.classList.remove('popin');
-      if (show) { g.classList.add('in'); void g.offsetWidth; g.style.animationDelay = i * 40 + 'ms'; g.classList.add('popin'); }
-    });
-  });
 
   /* ---------- Lightbox ---------- */
   const lb = $('#lightbox'), lbImg = $('#lbImg'); let li = 0, opener = null;

@@ -41,12 +41,4 @@ window.SANTA = {
     { titulo: 'Rellenar', url: '', img: '' },
     { titulo: 'Rellenar', url: '', img: '' },
   ],
-
-  // Galería de eventos. categoria: 'tv' | 'empresas' | 'municipalidades'
-  galeria: [
-    { img: '', categoria: 'tv' }, { img: '', categoria: 'empresas' }, { img: '', categoria: 'municipalidades' },
-    { img: '', categoria: 'empresas' }, { img: '', categoria: 'tv' }, { img: '', categoria: 'municipalidades' },
-    { img: '', categoria: 'empresas' }, { img: '', categoria: 'tv' },
-  ],
-
 };
