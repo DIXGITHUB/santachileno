@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://santachileno.cl/sitemap.xml

@@ -2,7 +2,6 @@
 // Donde dice img: '' se muestra un recuadro "Rellenar"; pon la ruta de la foto, ej: 'assets/img/falabella.webp'
 window.SANTA = {
   whatsapp: '56990575137',
-  telefono: '+56 9 9057 5137',
   correo: 'infosantachileno@gmail.com',
   instagram: 'santachileno',
 
@@ -26,13 +25,13 @@ window.SANTA = {
   ],
 
   vestuarios: [
-    { img: 'assets/img/santa-clasico.webp', nombre: 'Rellenar nombre' },
-    { img: 'assets/img/santa-capa-roja.webp', nombre: 'Rellenar nombre' },
-    { img: 'assets/img/santa-capa-verde.webp', nombre: 'Rellenar nombre' },
-    { img: 'assets/img/santa-campana.webp', nombre: 'Rellenar nombre' },
-    { img: 'assets/img/santa-chaleco-verde.webp', nombre: 'Rellenar nombre' },
-    { img: 'assets/img/santa-verano.webp', nombre: 'Rellenar nombre' },
-    { img: 'assets/img/santa-cartas.webp', nombre: 'Rellenar nombre' },
+    { img: 'assets/img/viejito-pascuero-santiago-clasico.webp', nombre: 'Rellenar nombre', alt: 'Viejito Pascuero con traje rojo clásico' },
+    { img: 'assets/img/viejito-pascuero-santiago-capa-roja.webp', nombre: 'Rellenar nombre', alt: 'Santa Claus con capa roja larga' },
+    { img: 'assets/img/viejito-pascuero-santiago-capa-verde.webp', nombre: 'Rellenar nombre', alt: 'Viejito Pascuero con capa roja y chaleco verde' },
+    { img: 'assets/img/viejito-pascuero-santiago-campana.webp', nombre: 'Rellenar nombre', alt: 'Santa Claus con chaleco rojo tocando la campana' },
+    { img: 'assets/img/viejito-pascuero-santiago-chaleco-verde.webp', nombre: 'Rellenar nombre', alt: 'Viejito Pascuero con chaleco verde' },
+    { img: 'assets/img/viejito-pascuero-santiago-verano.webp', nombre: 'Rellenar nombre', alt: 'Santa Claus con traje de verano' },
+    { img: 'assets/img/viejito-pascuero-santiago-cartas.webp', nombre: 'Rellenar nombre', alt: 'Viejito Pascuero leyendo cartas de niños' },
   ],
 
   // Videos de TV / prensa. url vacío = recuadro "Rellenar".
