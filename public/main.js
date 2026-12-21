@@ -34,7 +34,7 @@
     <button class="cast-card reveal" style="--rd:${i * 90}ms" data-i="${i}" aria-pressed="false">
       <span class="cast-img">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ph('Rellenar foto')}</span>
       <b>${esc(c.nombre)}</b><span class="cast-d${c.descripcion ? ' has' : ''}">${c.descripcion ? esc(c.descripcion) : 'Rellenar'}</span>
-      <span class="cast-add"><i>+</i><em>Sumar al pack</em></span></button>`).join('');
+      <span class="cast-add"><i>+</i><em>Agregar a tu cotización</em></span></button>`).join('');
 
   $('#looks').innerHTML = D.vestuarios.map((v, i) => `
     <button class="look reveal" style="--rd:${i % 4 * 90}ms" data-i="${i}" aria-label="Ver vestuario ${i + 1}">
@@ -141,10 +141,15 @@
   cards.forEach((c, i) => c.addEventListener('click', () => { if (!moved) go(i); }));
 
   /* ---------- Video ---------- */
-  const vid = $('#mainVideo'), shell = vid.parentElement;
-  $('#playBtn').onclick = () => { vid.controls = true; vid.play(); };
-  vid.addEventListener('play', () => shell.classList.add('playing'));
-  vid.addEventListener('pause', () => shell.classList.remove('playing'));
+  // El hosting no responde por rangos, así que se baja completo para poder adelantarlo.
+  const vid = $('#mainVideo');
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return; o.disconnect();
+    fetch(vid.currentSrc || vid.src).then(r => r.blob()).then(b => {
+      const t = vid.currentTime, playing = !vid.paused;
+      vid.src = URL.createObjectURL(b); vid.currentTime = t; if (playing) vid.play();
+    }).catch(() => {});
+  }, { rootMargin: '600px' }).observe(vid);
 
   /* ---------- Galería (filtros) ---------- */
   $('#chips').addEventListener('click', e => {
@@ -179,12 +184,12 @@
   const packSync = () => {
     const p = pack();
     $('#packList').textContent = ['Santa Chileno', ...p].join(' + ');
-    $('#packBtn').href = wa(p.length ? `Hola Santa Chileno, quiero cotizar un pack navideño: Santa Chileno + ${p.join(' + ')}.` : baseMsg);
+    $('#packBtn').href = wa(p.length ? `Hola Santa Chileno, quiero cotizar: Santa Chileno + ${p.join(' + ')}.` : baseMsg);
   };
   $('#cast').addEventListener('click', e => {
     const b = e.target.closest('.cast-card'); if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', on); $('em', b).textContent = on ? 'En tu pack' : 'Sumar al pack';
+    b.setAttribute('aria-pressed', on); $('em', b).textContent = on ? 'Agregado a tu cotización' : 'Agregar a tu cotización'; $('i', b).textContent = on ? '✓' : '+';
     packSync();
   });
   packSync();
@@ -198,7 +203,7 @@
     if (!ok) { note.textContent = 'Faltan datos para enviar la carta.'; return; }
     note.textContent = '';
     const fecha = f.fecha.split('-').reverse().join('-');
-    const msg = `Hola Santa Chileno, soy ${f.nombre}. Quiero cotizar disponibilidad.\n• Tipo de evento: ${f.tipo}\n• Fecha: ${fecha}\n• Comuna: ${f.comuna}` + (pack().length ? `\n• Pack: Santa Chileno + ${pack().join(' + ')}` : '') + (f.mensaje.trim() ? `\n• Mensaje: ${f.mensaje.trim()}` : '');
+    const msg = `Hola Santa Chileno, soy ${f.nombre}. Quiero cotizar disponibilidad.\n• Tipo de evento: ${f.tipo}\n• Fecha: ${fecha}\n• Comuna: ${f.comuna}` + (pack().length ? `\n• Cotización: Santa Chileno + ${pack().join(' + ')}` : '') + (f.mensaje.trim() ? `\n• Mensaje: ${f.mensaje.trim()}` : '');
     window.open(wa(msg), '_blank', 'noopener');
   });
   form.addEventListener('input', e => e.target.classList.remove('bad'));

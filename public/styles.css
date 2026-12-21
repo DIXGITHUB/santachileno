@@ -399,3 +399,18 @@ section p+p{margin-top:14px}
   .hero-art{order:-1;width:min(230px,56vw);margin:0 0 22px}
   .hero-cta{margin-bottom:0}
 }
+
+/* Vestuarios: 4 por fila y la última fila centrada */
+.looks{display:flex;flex-wrap:wrap;justify-content:center}
+.look{flex:0 1 calc((100% - 66px)/4)}
+.look:nth-child(even){translate:none}
+@media (max-width:960px){.look{flex-basis:calc((100% - 14px)/2)}}
+/* Botón "Agregar a tu cotización" */
+.cast-add{align-self:stretch;justify-content:center;margin-top:12px;padding:12px 14px;border-radius:999px;background:linear-gradient(135deg,var(--gold-l),#d9a233);color:#4a0912;font-size:1rem;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .3s var(--spring),background .3s}
+.cast-add i{background:#4a0912;color:var(--gold-l)}
+.cast-card:hover .cast-add{transform:scale(1.04)}
+.cast-card[aria-pressed="true"] .cast-add{background:#1f8a55;color:#fff}
+.cast-card[aria-pressed="true"] .cast-add i{background:#fff;color:#1f8a55}
+.pack{background:rgba(0,0,0,.22);border-style:solid}
+.pack b{font-size:1.25rem}
+.cast-card[aria-pressed="true"] .cast-add i{transform:none}
