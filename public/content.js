@@ -18,7 +18,7 @@ window.SANTA = {
     { nombre: 'ToyCon', img: '', descripcion: '' },
   ],
 
-  // Otros servicios (extras para armar el pack). img vacío = recuadro "Rellenar".
+  // Otros servicios (extras para agregar a la cotización). img vacío = recuadro "Rellenar".
   otros: [
     { nombre: 'Señora Claus', img: '', descripcion: '' },
     { nombre: 'Duendes', img: '', descripcion: '' },
