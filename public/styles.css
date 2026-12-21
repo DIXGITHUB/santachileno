@@ -386,3 +386,16 @@ section p+p{margin-top:14px}
   html{scroll-behavior:auto}
   .reveal,.load{opacity:1;transform:none}
 }
+
+/* MODO CALMADO: sin animaciones en bucle; solo entradas suaves y hover */
+.glow{animation:none;background:none;-webkit-text-fill-color:currentColor;color:var(--gold-l)}
+.arch img,.btn-gold::before,.ph::after,.bell-badge svg,.play,.play::before,.play::after{animation:none}
+.ev.current::after,.wa-float::before{display:none}
+.hero{min-height:0;padding:130px 0 120px}
+.hero h1{margin-top:0}
+.hero-art{width:min(360px,70vw)}
+@media (max-width:960px){
+  .hero{padding:96px 0 90px}
+  .hero-art{order:-1;width:min(230px,56vw);margin:0 0 22px}
+  .hero-cta{margin-bottom:0}
+}

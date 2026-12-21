@@ -30,11 +30,7 @@
       <p class="${e.descripcion ? 'has' : ''}">${e.descripcion ? esc(e.descripcion) : 'Rellenar'}</p>
     </article>`).join('');
 
-  $('#services').innerHTML = D.servicios.map((s, i) => `
-    <article class="svc reveal tilt" style="--rd:${i % 4 * 80}ms"><span class="cap"></span>
-      <div class="svc-ico">${svg(s.icono)}</div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></article>`).join('');
-
-  $('#cast').innerHTML = D.elenco.map((c, i) => `
+  $('#cast').innerHTML = D.otros.map((c, i) => `
     <button class="cast-card reveal" style="--rd:${i * 90}ms" data-i="${i}" aria-pressed="false">
       <span class="cast-img">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ph('Rellenar foto')}</span>
       <b>${esc(c.nombre)}</b><span class="cast-d${c.descripcion ? ' has' : ''}">${c.descripcion ? esc(c.descripcion) : 'Rellenar'}</span>
@@ -53,10 +49,6 @@
   $('#gallery').innerHTML = D.galeria.map((g, i) => `
     <div class="g reveal" style="--rd:${i % 4 * 70}ms" data-c="${esc(g.categoria)}">${g.img ? `<img src="${esc(g.img)}" alt="" loading="lazy">` : ph('Rellenar foto')}</div>`).join('');
 
-  $('#accordion').innerHTML = D.requerimientos.map((r, i) => `
-    <div class="acc reveal" style="--rd:${i % 5 * 50}ms"><button aria-expanded="false"><span class="n">${i + 1}</span>${esc(r.titulo)}<span class="pm"></span></button>
-      <div class="body"><p>${esc(r.texto)}</p></div></div>`).join('');
-
   const baseMsg = 'Hola Santa Chileno, quiero cotizar disponibilidad para un evento.';
   $('#waFloat').href = wa(baseMsg);
   $('#cWa').href = wa(baseMsg); $('#cTel').textContent = D.telefono;
@@ -65,22 +57,12 @@
   $('#formBtn').disabled = false;
   $('#year').textContent = new Date().getFullYear();
 
-  /* ---------- Decoración ---------- */
-  const cols = ['#ff4d5e', '#f6d98a', '#39c98a', '#6fb7ff', '#ff9d3c'];
-  const nB = Math.max(10, Math.round(innerWidth / 62));
-  $('#garland').innerHTML = Array.from({ length: nB }, (_, i) => {
-    const x = (i + .5) / nB, y = 16 * (1 - Math.pow(2 * x - 1, 2)) - 2;
-    return `<i style="--c:${cols[i % cols.length]};--d:${(i % 5) * .32}s;--y:${y.toFixed(1)}px"></i>`;
-  }).join('');
-  $('#stars').innerHTML = Array.from({ length: 46 }, () =>
-    `<i style="left:${rnd(0, 100)}%;top:${rnd(0, 80)}%;--s:${rnd(2, 5)}s;--d:${rnd(-5, 0)}s"></i>`).join('');
-
   /* ---------- Nieve ---------- */
   const cv = $('#snow'), cx = cv.getContext('2d');
   let W, H, flakes = [], snowOn = !reduce, wind = 0, raf;
   const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * r; H = cv.height = innerHeight * r; cx.setTransform(1, 0, 0, 1, 0, 0); cx.scale(r, r); W /= r; H /= r; };
   const mk = top => ({ x: rnd(0, W), y: top ? -10 : rnd(0, H), r: rnd(1, 3.6), v: rnd(.4, 1.5), sw: rnd(0, 6.28), o: rnd(.35, .95) });
-  const snowInit = () => { size(); flakes = Array.from({ length: Math.min(130, Math.round(W / 11)) }, () => mk(false)); };
+  const snowInit = () => { size(); flakes = Array.from({ length: Math.min(45, Math.round(W / 30)) }, () => mk(false)); };
   const snowTick = () => {
     cx.clearRect(0, 0, W, H);
     for (const f of flakes) {
@@ -95,11 +77,8 @@
   addEventListener('resize', snowInit);
   const st = $('#snowToggle'); st.setAttribute('aria-pressed', snowOn);
   st.onclick = () => { snowOn = !snowOn; st.setAttribute('aria-pressed', snowOn); if (snowOn) snowTick(); else { cancelAnimationFrame(raf); cx.clearRect(0, 0, W, H); } };
-  let lastX = null;
-  addEventListener('pointermove', e => { if (lastX !== null) wind = Math.max(-3, Math.min(3, wind + (e.clientX - lastX) * .01)); lastX = e.clientX; }, { passive: true });
-
   /* ---------- Partículas ---------- */
-  const burst = (x, y, n = 16, spread = 90) => {
+  const burst = (x, y, n = 10, spread = 70) => {
     if (reduce) return;
     for (let i = 0; i < n; i++) {
       const p = document.createElement('i'), a = rnd(0, 6.28), d = rnd(spread * .3, spread);
@@ -108,22 +87,11 @@
       document.body.appendChild(p); p.addEventListener('animationend', () => p.remove());
     }
   };
-  document.addEventListener('click', e => { const b = e.target.closest('.burst,.chip,.car-btn'); if (b) burst(e.clientX, e.clientY); });
-  if (fine && !reduce) {
-    let t = 0;
-    addEventListener('pointermove', e => {
-      const now = performance.now(); if (now - t < 55) return; t = now;
-      const p = document.createElement('i'); p.className = 'p';
-      p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${rnd(-14, 14)}px;--dy:${rnd(18, 40)}px;--sz:${rnd(5, 9)}px;--t:.8s;--c:${Math.random() < .5 ? '#f6d98a' : '#fff'}`;
-      document.body.appendChild(p); p.addEventListener('animationend', () => p.remove());
-    }, { passive: true });
-  }
-
+  document.addEventListener('click', e => { const b = e.target.closest('.burst'); if (b) burst(e.clientX, e.clientY); });
   /* ---------- Scroll: nav, progreso, link activo ---------- */
-  const nav = $('#nav'), bar = $('.scroll-cane span'), links = $$('.nav-links a[href^="#"]:not(.btn)');
+  const nav = $('#nav'), links = $$('.nav-links a[href^="#"]:not(.btn)');
   const onScroll = () => {
     nav.classList.toggle('solid', scrollY > 30);
-    bar.style.width = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100) + '%';
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const secObs = new IntersectionObserver(es => es.forEach(e => {
@@ -148,32 +116,14 @@
   }), { threshold: .14 });
   $$('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- Parallax hero + tilt ---------- */
-  if (fine && !reduce) {
-    const art = $('#heroArt'), hero = $('.hero');
-    hero.addEventListener('pointermove', e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      $$('[data-depth]', art).forEach(el => { const d = +el.dataset.depth; el.style.transform = `translate(${-x * d}px,${-y * d}px)`; });
-    });
-    $$('.tilt').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.transform = `perspective(700px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 12}deg) translateY(-4px)`;
-        el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
-      });
-      el.addEventListener('pointerleave', () => el.style.transform = '');
-    });
-  }
-
   /* ---------- Carrusel ---------- */
-  const track = $('#carTrack'), cards = $$('.ev', track), dots = $('#carDots'), prog = $('#carProgress');
+  const track = $('#carTrack'), cards = $$('.ev', track), dots = $('#carDots');
   dots.innerHTML = cards.map((_, i) => `<button aria-label="Ir al evento ${i + 1}"></button>`).join('');
   const dotEls = $$('button', dots);
-  let cur = 0, hover = false, touch = false, pT = 0;
-  const AUTO = 4200;
+  let cur = 0;
   const off = c => innerWidth > 960 ? parseFloat(getComputedStyle(track).paddingLeft) : (track.clientWidth - c.offsetWidth) / 2;
   let tgt = 0, idle;
-  const go = i => { tgt = cur = (i + cards.length) % cards.length; const c = cards[cur]; track.scrollTo({ left: c.offsetLeft - off(c), behavior: reduce ? 'auto' : 'smooth' }); pT = 0; };
+  const go = i => { tgt = cur = (i + cards.length) % cards.length; const c = cards[cur]; track.scrollTo({ left: c.offsetLeft - off(c), behavior: reduce ? 'auto' : 'smooth' }); };
   const mark = () => {
     let best = 0, bd = 1e9;
     cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - off(c) - track.scrollLeft); if (d < bd) { bd = d; best = i; } });
@@ -183,14 +133,6 @@
   $('.car-btn.prev').onclick = () => go(tgt - 1); $('.car-btn.next').onclick = () => go(tgt + 1);
   dotEls.forEach((d, i) => d.onclick = () => go(i));
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(tgt + 1); if (e.key === 'ArrowLeft') go(tgt - 1); });
-  const car = $('#carousel');
-  car.addEventListener('pointerenter', () => hover = true); car.addEventListener('pointerleave', () => hover = false);
-  car.addEventListener('touchstart', () => touch = true, { passive: true }); car.addEventListener('touchend', () => touch = false, { passive: true });
-  const held = () => hover || touch || car.contains(document.activeElement);
-  let carVisible = false; new IntersectionObserver(e => carVisible = e[0].isIntersecting, { threshold: .4 }).observe(car);
-  let lt = performance.now();
-  const auto = t => { const dt = t - lt; lt = t; if (!held() && carVisible && !reduce && !document.hidden) { pT += dt; if (pT >= AUTO) go(tgt + 1); } prog.style.width = Math.min(100, pT / AUTO * 100) + '%'; requestAnimationFrame(auto); };
-  requestAnimationFrame(auto);
   // arrastre con mouse
   let down = false, sx = 0, sl = 0, moved = false;
   track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
@@ -215,14 +157,6 @@
     });
   });
 
-  /* ---------- Acordeón ---------- */
-  $('#accordion').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const a = b.parentElement, open = !a.classList.contains('open');
-    $$('.acc.open').forEach(o => { o.classList.remove('open'); $('button', o).setAttribute('aria-expanded', false); });
-    a.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
-  });
-
   /* ---------- Lightbox ---------- */
   const lb = $('#lightbox'), lbImg = $('#lbImg'); let li = 0, opener = null;
   const show = i => { li = (i + D.vestuarios.length) % D.vestuarios.length; lbImg.src = D.vestuarios[li].img; lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = ''; if (lb.hidden) { lb.hidden = false; $('.lb-close').focus(); } };
@@ -241,7 +175,7 @@
   });
 
   /* ---------- Pack ---------- */
-  const pack = () => $$('.cast-card[aria-pressed="true"]').map(b => D.elenco[b.dataset.i].nombre);
+  const pack = () => $$('.cast-card[aria-pressed="true"]').map(b => D.otros[b.dataset.i].nombre);
   const packSync = () => {
     const p = pack();
     $('#packList').textContent = ['Santa Chileno', ...p].join(' + ');
@@ -251,7 +185,6 @@
     const b = e.target.closest('.cast-card'); if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on); $('em', b).textContent = on ? 'En tu pack' : 'Sumar al pack';
-    if (on) burst(e.clientX, e.clientY);
     packSync();
   });
   packSync();
