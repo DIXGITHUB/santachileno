@@ -25,20 +25,20 @@
   $('#carTrack').innerHTML = D.eventos.map((e, i) => `
     <article class="ev" data-i="${i}">
       <span class="ev-num">${String(i + 1).padStart(2, '0')}</span>
-      <div class="ev-img">${e.img ? `<img src="${esc(e.img)}" alt="${esc(e.nombre)}" loading="lazy">` : ph('Rellenar foto')}</div>
+      <div class="ev-img">${e.img ? `<img src="${esc(e.img)}" alt="Santa Chileno en ${esc(e.nombre)}" loading="lazy">` : ph('Rellenar foto')}</div>
       <h3>${esc(e.nombre)}</h3>
       <p class="${e.descripcion ? 'has' : ''}">${e.descripcion ? esc(e.descripcion) : 'Rellenar'}</p>
     </article>`).join('');
 
   $('#cast').innerHTML = D.otros.map((c, i) => `
     <button class="cast-card reveal" style="--rd:${i * 90}ms" data-i="${i}" aria-pressed="false">
-      <span class="cast-img">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ph('Rellenar foto')}</span>
+      <span class="cast-img">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.nombre)} para eventos navideños" loading="lazy">` : ph('Rellenar foto')}</span>
       <b>${esc(c.nombre)}</b><span class="cast-d${c.descripcion ? ' has' : ''}">${c.descripcion ? esc(c.descripcion) : 'Rellenar'}</span>
       <span class="cast-add"><i>+</i><em>Agregar a tu cotización</em></span></button>`).join('');
 
   $('#looks').innerHTML = D.vestuarios.map((v, i) => `
     <button class="look reveal" style="--rd:${i % 4 * 90}ms" data-i="${i}" aria-label="Ver vestuario ${i + 1}">
-      <img src="${esc(v.img)}" alt="Vestuario de Santa Chileno ${i + 1}" loading="lazy"><span>${esc(v.nombre)}</span></button>`).join('');
+      <img src="${esc(v.img)}" alt="${esc(v.alt)}" loading="lazy"><span>${esc(v.nombre)}</span></button>`).join('');
 
   $('#pressGrid').innerHTML = D.prensa.map((p, i) => {
     const inner = p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy"><b>${esc(p.titulo)}</b>` : ph('Rellenar video', 'video');
@@ -48,7 +48,6 @@
 
   const baseMsg = 'Hola Santa Chileno, quiero cotizar disponibilidad para un evento.';
   $('#waFloat').href = wa(baseMsg);
-  $('#cWa').href = wa(baseMsg); $('#cTel').textContent = D.telefono;
   $('#cMail').href = 'mailto:' + D.correo; $('#cMailT').textContent = D.correo;
   $('#cIg').href = 'https://instagram.com/' + D.instagram; $('#cIgT').textContent = '@' + D.instagram;
   $('#formBtn').disabled = false;
