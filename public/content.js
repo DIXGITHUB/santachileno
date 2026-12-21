@@ -29,6 +29,13 @@ window.SANTA = {
     { icono: 'star', titulo: 'Apariciones y shows en vivo', texto: 'Intervenciones escénicas adaptadas al programa y a las necesidades del evento.' },
   ],
 
+  // Elenco / extras para armar el pack. img vacío = recuadro "Rellenar".
+  elenco: [
+    { nombre: 'Señora Claus', img: '', descripcion: '' },
+    { nombre: 'Duendes', img: '', descripcion: '' },
+    { nombre: 'El Grinch', img: '', descripcion: '' },
+  ],
+
   vestuarios: [
     { img: 'assets/img/santa-clasico.webp', nombre: 'Rellenar nombre' },
     { img: 'assets/img/santa-capa-roja.webp', nombre: 'Rellenar nombre' },

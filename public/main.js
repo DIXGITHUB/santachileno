@@ -34,6 +34,12 @@
     <article class="svc reveal tilt" style="--rd:${i % 4 * 80}ms"><span class="cap"></span>
       <div class="svc-ico">${svg(s.icono)}</div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></article>`).join('');
 
+  $('#cast').innerHTML = D.elenco.map((c, i) => `
+    <button class="cast-card reveal" style="--rd:${i * 90}ms" data-i="${i}" aria-pressed="false">
+      <span class="cast-img">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ph('Rellenar foto')}</span>
+      <b>${esc(c.nombre)}</b><span class="cast-d${c.descripcion ? ' has' : ''}">${c.descripcion ? esc(c.descripcion) : 'Rellenar'}</span>
+      <span class="cast-add"><i>+</i><em>Sumar al pack</em></span></button>`).join('');
+
   $('#looks').innerHTML = D.vestuarios.map((v, i) => `
     <button class="look reveal" style="--rd:${i % 4 * 90}ms" data-i="${i}" aria-label="Ver vestuario ${i + 1}">
       <img src="${esc(v.img)}" alt="Vestuario de Santa Chileno ${i + 1}" loading="lazy"><span>${esc(v.nombre)}</span></button>`).join('');
@@ -56,6 +62,7 @@
   $('#cWa').href = wa(baseMsg); $('#cTel').textContent = D.telefono;
   $('#cMail').href = 'mailto:' + D.correo; $('#cMailT').textContent = D.correo;
   $('#cIg').href = 'https://instagram.com/' + D.instagram; $('#cIgT').textContent = '@' + D.instagram;
+  $('#formBtn').disabled = false;
   $('#year').textContent = new Date().getFullYear();
 
   /* ---------- Decoración ---------- */
@@ -162,7 +169,7 @@
   const track = $('#carTrack'), cards = $$('.ev', track), dots = $('#carDots'), prog = $('#carProgress');
   dots.innerHTML = cards.map((_, i) => `<button aria-label="Ir al evento ${i + 1}"></button>`).join('');
   const dotEls = $$('button', dots);
-  let cur = 0, hold = false, pT = 0;
+  let cur = 0, hover = false, touch = false, pT = 0;
   const AUTO = 4200;
   const off = c => innerWidth > 960 ? parseFloat(getComputedStyle(track).paddingLeft) : (track.clientWidth - c.offsetWidth) / 2;
   let tgt = 0, idle;
@@ -177,11 +184,12 @@
   dotEls.forEach((d, i) => d.onclick = () => go(i));
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(tgt + 1); if (e.key === 'ArrowLeft') go(tgt - 1); });
   const car = $('#carousel');
-  ['pointerenter', 'focusin', 'touchstart'].forEach(ev => car.addEventListener(ev, () => hold = true, { passive: true }));
-  ['pointerleave', 'focusout', 'touchend'].forEach(ev => car.addEventListener(ev, () => hold = false, { passive: true }));
+  car.addEventListener('pointerenter', () => hover = true); car.addEventListener('pointerleave', () => hover = false);
+  car.addEventListener('touchstart', () => touch = true, { passive: true }); car.addEventListener('touchend', () => touch = false, { passive: true });
+  const held = () => hover || touch || car.contains(document.activeElement);
   let carVisible = false; new IntersectionObserver(e => carVisible = e[0].isIntersecting, { threshold: .4 }).observe(car);
   let lt = performance.now();
-  const auto = t => { const dt = t - lt; lt = t; if (!hold && carVisible && !reduce && !document.hidden) { pT += dt; if (pT >= AUTO) go(tgt + 1); } prog.style.width = Math.min(100, pT / AUTO * 100) + '%'; requestAnimationFrame(auto); };
+  const auto = t => { const dt = t - lt; lt = t; if (!held() && carVisible && !reduce && !document.hidden) { pT += dt; if (pT >= AUTO) go(tgt + 1); } prog.style.width = Math.min(100, pT / AUTO * 100) + '%'; requestAnimationFrame(auto); };
   requestAnimationFrame(auto);
   // arrastre con mouse
   let down = false, sx = 0, sl = 0, moved = false;
@@ -216,13 +224,37 @@
   });
 
   /* ---------- Lightbox ---------- */
-  const lb = $('#lightbox'), lbImg = $('#lbImg'); let li = 0;
-  const show = i => { li = (i + D.vestuarios.length) % D.vestuarios.length; lbImg.src = D.vestuarios[li].img; lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = ''; lb.hidden = false; };
-  $('#looks').addEventListener('click', e => { const b = e.target.closest('.look'); if (b) show(+b.dataset.i); });
-  $('.lb-close').onclick = () => lb.hidden = true;
+  const lb = $('#lightbox'), lbImg = $('#lbImg'); let li = 0, opener = null;
+  const show = i => { li = (i + D.vestuarios.length) % D.vestuarios.length; lbImg.src = D.vestuarios[li].img; lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = ''; if (lb.hidden) { lb.hidden = false; $('.lb-close').focus(); } };
+  const hide = () => { lb.hidden = true; if (opener) opener.focus(); };
+  $('#looks').addEventListener('click', e => { const b = e.target.closest('.look'); if (b) { opener = b; show(+b.dataset.i); } });
+  $('.lb-close').onclick = hide;
   $('.lb-prev').onclick = () => show(li - 1); $('.lb-next').onclick = () => show(li + 1);
-  lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
-  addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowRight') show(li + 1); if (e.key === 'ArrowLeft') show(li - 1); });
+  lb.addEventListener('click', e => { if (e.target === lb) hide(); });
+  addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') hide(); if (e.key === 'ArrowRight') show(li + 1); if (e.key === 'ArrowLeft') show(li - 1);
+    if (e.key === 'Tab') {
+      const f = $$('button', lb), i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+
+  /* ---------- Pack ---------- */
+  const pack = () => $$('.cast-card[aria-pressed="true"]').map(b => D.elenco[b.dataset.i].nombre);
+  const packSync = () => {
+    const p = pack();
+    $('#packList').textContent = ['Santa Chileno', ...p].join(' + ');
+    $('#packBtn').href = wa(p.length ? `Hola Santa Chileno, quiero cotizar un pack navideño: Santa Chileno + ${p.join(' + ')}.` : baseMsg);
+  };
+  $('#cast').addEventListener('click', e => {
+    const b = e.target.closest('.cast-card'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); $('em', b).textContent = on ? 'En tu pack' : 'Sumar al pack';
+    if (on) burst(e.clientX, e.clientY);
+    packSync();
+  });
+  packSync();
 
   /* ---------- Formulario -> WhatsApp ---------- */
   const form = $('#form'), note = $('#formNote');
@@ -233,7 +265,7 @@
     if (!ok) { note.textContent = 'Faltan datos para enviar la carta.'; return; }
     note.textContent = '';
     const fecha = f.fecha.split('-').reverse().join('-');
-    const msg = `Hola Santa Chileno, soy ${f.nombre}. Quiero cotizar disponibilidad.\n• Tipo de evento: ${f.tipo}\n• Fecha: ${fecha}\n• Comuna: ${f.comuna}` + (f.mensaje.trim() ? `\n• Mensaje: ${f.mensaje.trim()}` : '');
+    const msg = `Hola Santa Chileno, soy ${f.nombre}. Quiero cotizar disponibilidad.\n• Tipo de evento: ${f.tipo}\n• Fecha: ${fecha}\n• Comuna: ${f.comuna}` + (pack().length ? `\n• Pack: Santa Chileno + ${pack().join(' + ')}` : '') + (f.mensaje.trim() ? `\n• Mensaje: ${f.mensaje.trim()}` : '');
     window.open(wa(msg), '_blank', 'noopener');
   });
   form.addEventListener('input', e => e.target.classList.remove('bad'));

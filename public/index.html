@@ -23,6 +23,7 @@
       <a href="#eventos">Eventos</a>
       <a href="#quien">Quién es</a>
       <a href="#servicios">Servicios</a>
+      <a href="#elenco">Elenco</a>
       <a href="#vestuarios">Vestuarios</a>
       <a href="#galeria">Galería</a>
       <a href="#ficha">Ficha técnica</a>
@@ -153,6 +154,22 @@
       </div>
     </section>
 
+    <!-- ELENCO / PACK -->
+    <section class="section night" id="elenco">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">Elenco</p>
+          <h2>Arma tu pack navideño</h2>
+          <p class="sub">Suma personajes a la visita de Santa. Toca los que quieras y cotiza todo junto.</p>
+        </header>
+        <div class="cast" id="cast"></div>
+        <div class="pack reveal" id="pack">
+          <p><small>Tu pack</small><b id="packList" aria-live="polite">Santa Chileno</b></p>
+          <a class="btn btn-gold burst" id="packBtn" href="#" target="_blank" rel="noopener">Cotizar pack <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- VESTUARIOS -->
     <section class="section cream" id="vestuarios">
       <div class="wrap">
@@ -224,7 +241,7 @@
             <label>Comuna<input name="comuna" required placeholder="Ej: Providencia" /></label>
           </div>
           <label>Mensaje <small>(opcional)</small><textarea name="mensaje" rows="3" placeholder="Cuéntame de tu evento"></textarea></label>
-          <button class="btn btn-gold burst full" type="submit">Enviar por WhatsApp <span class="arrow">→</span></button>
+          <button class="btn btn-gold burst full" type="submit" id="formBtn" disabled>Enviar por WhatsApp <span class="arrow">→</span></button>
           <p class="form-note" id="formNote" role="status"></p>
         </form>
       </div>
