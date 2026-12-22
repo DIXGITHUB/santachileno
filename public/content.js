@@ -18,6 +18,8 @@ window.SANTA = {
     { nombre: 'Premier Bolsa Mágica', img: 'assets/img/evento-premier-bolsa-magica.webp', pos: '80% 50%', descripcion: 'Santa en el estreno de la película navideña de Amazon Prime.' },
     { nombre: 'Comic Con', img: 'assets/img/evento-comic-con-chile.webp', descripcion: 'Santa sobre el escenario de Comic Con Chile 2024.' },
     { nombre: 'AFP Modelo', img: 'assets/img/evento-afp-modelo.webp', pos: '30% 50%', descripcion: 'Santa y la Señora Claus en la celebración navideña de la AFP.' },
+    { nombre: 'Minera El Abra', img: 'assets/img/evento-minera-el-abra.webp', pos: '50% 35%', descripcion: 'Santa veraniego y su duende en la fiesta navideña «Entre Olas».' },
+    { nombre: 'Minera Centinela', img: 'assets/img/evento-minera-centinela.webp', pos: '60% 50%', descripcion: 'Santa con el elenco de «Magic Island» en La Serena.' },
   ],
 
   // Otros servicios (extras para agregar a la cotización). img vacío = recuadro "Rellenar".
@@ -49,6 +51,8 @@ window.SANTA = {
       { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
       { titulo: 'Colaboración NoWas Cantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
       { titulo: 'Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
+      { titulo: 'Publicidad Nice One · ASUS', video: 'assets/video/publicidad-nice-one-asus.mp4', img: 'assets/img/video-publicidad-nice-one-asus.webp' },
+      { titulo: 'Publicidad Incantum', video: 'assets/video/publicidad-incantum.mp4', img: 'assets/img/video-publicidad-incantum.webp' },
     ] },
   ],
 
