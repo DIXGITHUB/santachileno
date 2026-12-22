@@ -465,7 +465,8 @@ html{overscroll-behavior-x:none}
 /* Videos más grandes en computador */
 @media (min-width:961px){
   .video-shell{max-width:1080px}
-  .press-grid{grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+  .press-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+  .press-grid .press{flex:0 0 calc((100% - 48px)/3)}
   .press{aspect-ratio:4/3}
 }
 .vmodal video{max-height:88vh;max-width:86vw;border-radius:16px;border:6px solid #fff;background:#000;animation:lb .45s var(--spring)}
