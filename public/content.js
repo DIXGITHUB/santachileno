@@ -47,7 +47,7 @@ window.SANTA = {
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
       { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
-      { titulo: 'Colaboración Noahs Cantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
+      { titulo: 'Colaboración NoWas Cantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
       { titulo: 'Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
     ] },
   ],
