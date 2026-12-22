@@ -48,6 +48,7 @@ window.SANTA = {
     { titulo: 'Cortometrajes y Publicidades', items: [
       { titulo: 'Cortometraje', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
       { titulo: 'Publicidad', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
+      { titulo: 'Publicidad Banco Falabella', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
     ] },
   ],
 
