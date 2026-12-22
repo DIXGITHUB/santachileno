@@ -18,8 +18,9 @@ window.SANTA = {
     { nombre: 'Premier Bolsa Mágica', img: 'assets/img/evento-premier-bolsa-magica.webp', pos: '80% 50%', descripcion: 'Santa en el estreno de la película navideña de Amazon Prime.' },
     { nombre: 'Comic Con', img: 'assets/img/evento-comic-con-chile.webp', descripcion: 'Santa sobre el escenario de Comic Con Chile 2024.' },
     { nombre: 'AFP Modelo', img: 'assets/img/evento-afp-modelo.webp', pos: '30% 50%', descripcion: 'Santa y la Señora Claus en la celebración navideña de la AFP.' },
-    { nombre: 'Minera El Abra', img: 'assets/img/evento-minera-el-abra.webp', pos: '50% 35%', descripcion: 'Santa veraniego y su duende en la fiesta navideña «Entre Olas».' },
+    { nombre: 'Minera El Abra', img: 'assets/img/evento-minera-el-abra.webp', pos: '50% 35%', descripcion: 'Santa veraniego y su duende en la fiesta navideña «Entre Olas», en Calama.' },
     { nombre: 'Minera Centinela', img: 'assets/img/evento-minera-centinela.webp', pos: '60% 50%', descripcion: 'Santa con el elenco de «Magic Island» en La Serena.' },
+    { nombre: 'Ducasse', img: 'assets/img/evento-ducasse.webp', pos: '50% 40%', descripcion: 'Fiesta de Navidad de la empresa junto a su equipo. Fotos con Santa, el Grinch y una duende.' },
   ],
 
   // Otros servicios (extras para agregar a la cotización). img vacío = recuadro "Rellenar".
@@ -43,14 +44,17 @@ window.SANTA = {
       { titulo: 'Instagram', video: 'assets/video/santa-chileno-instagram.mp4', img: 'assets/img/video-instagram.webp' },
     ] },
     { titulo: 'Colaboraciones', items: [
-      { titulo: 'Acto de magia', video: 'assets/video/colaboracion-magia.mp4', img: 'assets/img/video-colaboracion-magia.webp' },
-      { titulo: 'Feliz Navidad con los Vengadores', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
-      { titulo: 'Santa por el centro de Santiago', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
+      { titulo: 'Colaboración: Magia navideña con Santa', video: 'assets/video/colaboracion-magia.mp4', img: 'assets/img/video-colaboracion-magia.webp' },
+      { titulo: 'Colaboración: Saludo navideño junto a los Vengadores', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
+      { titulo: 'Colaboración: Recorrido por el centro de Santiago', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
+      { titulo: 'Colaboración: Participación en ToyCon', video: 'assets/video/colaboracion-toycon.mp4', img: 'assets/img/video-colaboracion-toycon.webp' },
+      { titulo: 'Colaboración: Santa en Radio Activa', video: 'assets/video/colaboracion-radio-activa.mp4', img: 'assets/img/video-colaboracion-radio-activa.webp' },
+      { titulo: 'Colaboración: Invitado en Once Stream', video: 'assets/video/colaboracion-once-stream.mp4', img: 'assets/img/video-colaboracion-once-stream.webp' },
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
       { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
-      { titulo: 'Colaboración NoWas Cantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
-      { titulo: 'Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
+      { titulo: 'Publicidad NowasCantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
+      { titulo: 'Publicidad Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
       { titulo: 'Publicidad Nice One · ASUS', video: 'assets/video/publicidad-nice-one-asus.mp4', img: 'assets/img/video-publicidad-nice-one-asus.webp' },
       { titulo: 'Publicidad Incantum', video: 'assets/video/publicidad-incantum.mp4', img: 'assets/img/video-publicidad-incantum.webp' },
     ] },
@@ -67,5 +71,6 @@ window.SANTA = {
     { img: 'assets/img/galeria-show-al-aire-libre.webp', alt: 'Show navideño al aire libre con duendes' },
     { img: 'assets/img/galeria-san-nicolas.webp', alt: 'Santa Chileno caracterizado como San Nicolás' },
     { img: 'assets/img/galeria-santa-y-duende.webp', alt: 'Santa Chileno junto a un duende' },
+    { img: 'assets/img/galeria-santa-y-personaje-amarillo.webp', alt: 'Santa Chileno con chaleco rojo junto a un personaje caracterizado' },
   ],
 };
