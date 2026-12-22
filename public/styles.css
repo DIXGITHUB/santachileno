@@ -421,3 +421,9 @@ video.press{width:100%;background:#000;object-fit:contain}
 .press-play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:var(--red);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .press-play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;translate:3px 0}
 .press.loading .press-play{opacity:.5}
+/* 5 trajes en una fila, nombre siempre visible; descripciones a 2 líneas */
+.look{flex-basis:calc((100% - 88px)/5)}
+.look span{transform:none;text-align:center}
+@media (max-width:960px){.look{flex-basis:calc((100% - 14px)/2)}}
+.ev p.has{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;min-height:3em}
+.cast-d.has{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
