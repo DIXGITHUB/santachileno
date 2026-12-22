@@ -153,13 +153,31 @@
     }).catch(() => {});
   }, { rootMargin: '600px' }).observe(vid);
 
+  // Solo un video con sonido a la vez
+  document.addEventListener('play', e => { $$('video').forEach(o => { if (o !== e.target) o.pause(); }); }, true);
+
+  // En computador el video se abre en grande sobre la página; en celular, en su lugar
+  const vm = document.createElement('div'); vm.className = 'lightbox vmodal'; vm.hidden = true;
+  vm.innerHTML = '<button class="lb-close" aria-label="Cerrar video">×</button><video controls playsinline></video>';
+  document.body.append(vm);
+  const vmVid = $('video', vm); let vmOpener = null;
+  const vmHide = () => { if (vm.hidden) return; vmVid.pause(); vm.hidden = true; if (vmOpener) vmOpener.focus(); };
+  $('.lb-close', vm).onclick = vmHide;
+  vm.addEventListener('click', e => { if (e.target === vm) vmHide(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') vmHide(); });
+  const urls = {};
   $('#videoGroups').addEventListener('click', e => {
     const b = e.target.closest('button.press'); if (!b || b.classList.contains('loading')) return;
+    const src = b.dataset.v, modal = innerWidth > 960;
+    const go = u => {
+      b.classList.remove('loading'); urls[src] = u;
+      if (modal) { vmOpener = b; if (vmVid.dataset.v !== src) { vmVid.src = u; vmVid.dataset.v = src; } vm.hidden = false; $('.lb-close', vm).focus(); vmVid.play().catch(() => {}); return; }
+      const v = document.createElement('video'); v.className = 'press reveal in'; v.controls = true; v.playsInline = true;
+      v.src = u; b.replaceWith(v); v.focus(); v.play().catch(() => {});
+    };
+    if (urls[src]) return go(urls[src]);
     b.classList.add('loading');
-    const v = document.createElement('video'); v.className = 'press reveal in'; v.controls = true; v.playsInline = true;
-    v.addEventListener('loadedmetadata', () => v.style.setProperty('--ar', v.videoWidth + '/' + v.videoHeight));
-    const go = u => { $$('#mainVideo, video.press').forEach(o => o.pause()); v.src = u; b.replaceWith(v); v.focus(); v.play().catch(() => {}); };
-    blobUrl(b.dataset.v).then(go, () => go(b.dataset.v));
+    blobUrl(src).then(go, () => go(src));
   });
 
   /* ---------- Lightbox ---------- */

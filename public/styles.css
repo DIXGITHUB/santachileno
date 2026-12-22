@@ -467,5 +467,5 @@ html{overscroll-behavior-x:none}
   .video-shell{max-width:1080px}
   .press-grid{grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
   .press{aspect-ratio:4/3}
-  video.press{aspect-ratio:var(--ar,4/3);max-height:86vh}
 }
+.vmodal video{max-height:88vh;max-width:86vw;border-radius:16px;border:6px solid #fff;background:#000;animation:lb .45s var(--spring)}
