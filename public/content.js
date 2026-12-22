@@ -12,9 +12,7 @@ window.SANTA = {
     { nombre: 'Municipalidad de Providencia', img: 'assets/img/evento-municipalidad-providencia.webp', pos: '25% 50%', descripcion: 'Santa en el escenario del encendido del árbol comunal.' },
     { nombre: 'Expresidente Gabriel Boric', img: 'assets/img/evento-expresidente-gabriel-boric.webp', descripcion: 'Encuentro navideño con el entonces Presidente de Chile.' },
     { nombre: 'CHV', img: 'assets/img/video-chv-noticias.webp', pos: '35% 50%', descripcion: 'Nota de CHV Noticias sobre los Viejitos Pascueros chilenos.' },
-    { nombre: 'Canela', img: '', descripcion: '' },
     { nombre: 'Coca-Cola', img: 'assets/img/evento-coca-cola.webp', descripcion: 'Casa de Santa junto a la Señora Claus y sus duendes.' },
-    { nombre: 'Amazon', img: '', descripcion: '' },
     { nombre: 'ToyCon', img: 'assets/img/evento-toycon.webp', pos: '62% 50%', descripcion: 'Recorrido entre los stands de la convención con un duende.' },
     { nombre: 'Premier Bolsa Mágica', img: 'assets/img/evento-premier-bolsa-magica.webp', pos: '80% 50%', descripcion: 'Santa en el estreno de la película navideña de Amazon Prime.' },
     { nombre: 'Comic Con', img: 'assets/img/evento-comic-con-chile.webp', descripcion: 'Santa sobre el escenario de Comic Con Chile 2024.' },
@@ -24,8 +22,6 @@ window.SANTA = {
   // Otros servicios (extras para agregar a la cotización). img vacío = recuadro "Rellenar".
   otros: [
     { nombre: 'Señora Claus', img: 'assets/img/senora-claus-y-santa-chileno.webp', descripcion: 'Acompaña a Santa en saludos, fotos y entrega de regalos.' },
-    { nombre: 'Duendes', img: '', descripcion: 'Ayudantes de Santa que animan, ordenan la fila y reparten regalos.' },
-    { nombre: 'El Grinch', img: '', descripcion: 'El personaje más travieso de la Navidad, para sorprender al público.' },
   ],
 
   vestuarios: [
