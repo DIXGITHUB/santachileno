@@ -40,9 +40,9 @@
     <button class="look reveal" style="--rd:${i % 4 * 90}ms" data-i="${i}" aria-label="Ver vestuario ${i + 1}">
       <img src="${esc(v.img)}" alt="${esc(v.alt)}" loading="lazy"><span>${esc(v.nombre)}</span></button>`).join('');
 
-  $('#pressGrid').innerHTML = D.prensa.map((p, i) => p.video
-    ? `<button class="press reveal" style="--rd:${i * 90}ms" data-v="${esc(p.video)}" aria-label="Reproducir video: ${esc(p.titulo)}"><img src="${esc(p.img)}" alt="" loading="lazy"><i class="press-play"></i><b>${esc(p.titulo)}</b></button>`
-    : `<div class="press reveal" style="--rd:${i * 90}ms">${ph('Rellenar video', 'video')}</div>`).join('');
+  $('#videoGroups').innerHTML = D.videos.map(g => `
+    <h3 class="mini-title reveal">${esc(g.titulo)}</h3>
+    <div class="press-grid">${g.items.map((p, i) => `<button class="press reveal" style="--rd:${i * 90}ms" data-v="${esc(p.video)}" aria-label="Reproducir video: ${esc(p.titulo)}"><img src="${esc(p.img)}" alt="" loading="lazy"><i class="press-play"></i><b>${esc(p.titulo)}</b></button>`).join('')}</div>`).join('');
 
   $('#gallery').innerHTML = D.galeria.map((g, i) => `
     <button class="g reveal" style="--rd:${i % 3 * 70}ms" data-i="${i}" aria-label="Ver foto: ${esc(g.alt)}"><img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="lazy"${g.pos ? ` style="object-position:${esc(g.pos)}"` : ''}></button>`).join('');
@@ -153,7 +153,7 @@
     }).catch(() => {});
   }, { rootMargin: '600px' }).observe(vid);
 
-  $('#pressGrid').addEventListener('click', e => {
+  $('#videoGroups').addEventListener('click', e => {
     const b = e.target.closest('button.press'); if (!b || b.classList.contains('loading')) return;
     b.classList.add('loading');
     const v = document.createElement('video'); v.className = 'press reveal in'; v.controls = true; v.playsInline = true;
