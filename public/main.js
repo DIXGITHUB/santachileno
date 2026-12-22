@@ -120,16 +120,20 @@
   let cur = 0;
   const off = c => innerWidth > 960 ? parseFloat(getComputedStyle(track).paddingLeft) : (track.clientWidth - c.offsetWidth) / 2;
   let tgt = 0, idle;
-  const go = i => { tgt = cur = (i + cards.length) % cards.length; const c = cards[cur]; track.scrollTo({ left: c.offsetLeft - off(c), behavior: reduce ? 'auto' : 'smooth' }); };
+  // El carrusel termina en la última tarjeta: ninguna posición pasa del final del scroll.
+  const pos = c => Math.min(c.offsetLeft - off(c), track.scrollWidth - track.clientWidth);
+  const go = i => { tgt = cur = (i + cards.length) % cards.length; track.scrollTo({ left: pos(cards[cur]), behavior: reduce ? 'auto' : 'smooth' }); };
+  const step = d => { let i = tgt + d; while (cards[i] && Math.abs(pos(cards[i]) - pos(cards[tgt])) < 2) i += d; go(i); };
   const mark = () => {
     let best = 0, bd = 1e9;
-    cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - off(c) - track.scrollLeft); if (d < bd) { bd = d; best = i; } });
+    cards.forEach((c, i) => { const d = Math.abs(pos(c) - track.scrollLeft); if (d < bd) { bd = d; best = i; } });
+    if (track.scrollLeft > 2 && track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) best = cards.length - 1;
     cur = best; clearTimeout(idle); idle = setTimeout(() => tgt = cur, 160); cards.forEach((c, i) => c.classList.toggle('current', i === best)); dotEls.forEach((d, i) => d.classList.toggle('on', i === best));
   };
   track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark();
-  $('.car-btn.prev').onclick = () => go(tgt - 1); $('.car-btn.next').onclick = () => go(tgt + 1);
+  $('.car-btn.prev').onclick = () => step(-1); $('.car-btn.next').onclick = () => step(1);
   dotEls.forEach((d, i) => d.onclick = () => go(i));
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(tgt + 1); if (e.key === 'ArrowLeft') go(tgt - 1); });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   // arrastre con mouse
   let down = false, sx = 0, sl = 0, moved = false;
   track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
