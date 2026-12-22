@@ -427,3 +427,4 @@ video.press{width:100%;background:#000;object-fit:contain}
 @media (max-width:960px){.look{flex-basis:calc((100% - 14px)/2)}}
 .ev p.has{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;min-height:3em}
 .cast-d.has{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cast{grid-template-columns:repeat(auto-fit,minmax(230px,340px));justify-content:center}
