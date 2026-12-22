@@ -25,7 +25,7 @@
   $('#carTrack').innerHTML = D.eventos.map((e, i) => `
     <article class="ev" data-i="${i}">
       <span class="ev-num">${String(i + 1).padStart(2, '0')}</span>
-      <div class="ev-img">${e.img ? `<img src="${esc(e.img)}" alt="Santa Chileno en ${esc(e.nombre)}" loading="lazy">` : ph('Rellenar foto')}</div>
+      <div class="ev-img">${e.img ? `<img src="${esc(e.img)}" alt="Santa Chileno en ${esc(e.nombre)}" loading="lazy"${e.pos ? ` style="object-position:${esc(e.pos)}"` : ''}>` : ph('Rellenar foto')}</div>
       <h3>${esc(e.nombre)}</h3>
       <p class="${e.descripcion ? 'has' : ''}">${e.descripcion ? esc(e.descripcion) : 'Rellenar'}</p>
     </article>`).join('');
@@ -40,11 +40,12 @@
     <button class="look reveal" style="--rd:${i % 4 * 90}ms" data-i="${i}" aria-label="Ver vestuario ${i + 1}">
       <img src="${esc(v.img)}" alt="${esc(v.alt)}" loading="lazy"><span>${esc(v.nombre)}</span></button>`).join('');
 
-  $('#pressGrid').innerHTML = D.prensa.map((p, i) => {
-    const inner = p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy"><b>${esc(p.titulo)}</b>` : ph('Rellenar video', 'video');
-    return p.url ? `<a class="press reveal" style="--rd:${i * 90}ms" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>`
-      : `<div class="press reveal" style="--rd:${i * 90}ms">${inner}</div>`;
-  }).join('');
+  $('#pressGrid').innerHTML = D.prensa.map((p, i) => p.video
+    ? `<button class="press reveal" style="--rd:${i * 90}ms" data-v="${esc(p.video)}" aria-label="Reproducir video: ${esc(p.titulo)}"><img src="${esc(p.img)}" alt="" loading="lazy"><i class="press-play"></i><b>${esc(p.titulo)}</b></button>`
+    : `<div class="press reveal" style="--rd:${i * 90}ms">${ph('Rellenar video', 'video')}</div>`).join('');
+
+  $('#gallery').innerHTML = D.galeria.map((g, i) => `
+    <button class="g reveal" style="--rd:${i % 3 * 70}ms" data-i="${i}" aria-label="Ver foto: ${esc(g.alt)}"><img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="lazy"${g.pos ? ` style="object-position:${esc(g.pos)}"` : ''}></button>`).join('');
 
   const baseMsg = 'Hola Santa Chileno, quiero cotizar disponibilidad para un evento.';
   $('#waFloat').href = wa(baseMsg);
@@ -138,20 +139,30 @@
 
   /* ---------- Video ---------- */
   // El hosting no responde por rangos, así que se baja completo para poder adelantarlo.
+  const blobUrl = src => fetch(src).then(r => r.blob()).then(b => URL.createObjectURL(b));
   const vid = $('#mainVideo');
   new IntersectionObserver((es, o) => {
     if (!es[0].isIntersecting) return; o.disconnect();
-    fetch(vid.currentSrc || vid.src).then(r => r.blob()).then(b => {
+    blobUrl(vid.currentSrc || vid.src).then(u => {
       const t = vid.currentTime, playing = !vid.paused;
-      vid.src = URL.createObjectURL(b); vid.currentTime = t; if (playing) vid.play();
+      vid.src = u; vid.currentTime = t; if (playing) vid.play();
     }).catch(() => {});
   }, { rootMargin: '600px' }).observe(vid);
 
+  $('#pressGrid').addEventListener('click', e => {
+    const b = e.target.closest('button.press'); if (!b || b.classList.contains('loading')) return;
+    b.classList.add('loading');
+    const v = document.createElement('video'); v.className = 'press reveal in'; v.controls = true; v.playsInline = true;
+    const go = u => { $$('#mainVideo, video.press').forEach(o => o.pause()); v.src = u; b.replaceWith(v); v.focus(); v.play().catch(() => {}); };
+    blobUrl(b.dataset.v).then(go, () => go(b.dataset.v));
+  });
+
   /* ---------- Lightbox ---------- */
-  const lb = $('#lightbox'), lbImg = $('#lbImg'); let li = 0, opener = null;
-  const show = i => { li = (i + D.vestuarios.length) % D.vestuarios.length; lbImg.src = D.vestuarios[li].img; lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = ''; if (lb.hidden) { lb.hidden = false; $('.lb-close').focus(); } };
+  const lb = $('#lightbox'), lbImg = $('#lbImg'); let li = 0, opener = null, list = D.vestuarios;
+  const show = i => { li = (i + list.length) % list.length; lbImg.src = list[li].img; lbImg.alt = list[li].alt || ''; lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = ''; if (lb.hidden) { lb.hidden = false; $('.lb-close').focus(); } };
   const hide = () => { lb.hidden = true; if (opener) opener.focus(); };
-  $('#looks').addEventListener('click', e => { const b = e.target.closest('.look'); if (b) { opener = b; show(+b.dataset.i); } });
+  $('#looks').addEventListener('click', e => { const b = e.target.closest('.look'); if (b) { opener = b; list = D.vestuarios; show(+b.dataset.i); } });
+  $('#gallery').addEventListener('click', e => { const b = e.target.closest('.g'); if (b) { opener = b; list = D.galeria; show(+b.dataset.i); } });
   $('.lb-close').onclick = hide;
   $('.lb-prev').onclick = () => show(li - 1); $('.lb-next').onclick = () => show(li + 1);
   lb.addEventListener('click', e => { if (e.target === lb) hide(); });
