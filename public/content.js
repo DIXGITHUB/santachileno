@@ -46,9 +46,9 @@ window.SANTA = {
       { titulo: 'Santa por el centro de Santiago', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
-      { titulo: 'Cortometraje', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
-      { titulo: 'Publicidad', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
-      { titulo: 'Publicidad Banco Falabella', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
+      { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
+      { titulo: 'Colaboración Noahs Cantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
+      { titulo: 'Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
     ] },
   ],
 
