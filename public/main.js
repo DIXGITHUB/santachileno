@@ -157,6 +157,7 @@
     const b = e.target.closest('button.press'); if (!b || b.classList.contains('loading')) return;
     b.classList.add('loading');
     const v = document.createElement('video'); v.className = 'press reveal in'; v.controls = true; v.playsInline = true;
+    v.addEventListener('loadedmetadata', () => v.style.setProperty('--ar', v.videoWidth + '/' + v.videoHeight));
     const go = u => { $$('#mainVideo, video.press').forEach(o => o.pause()); v.src = u; b.replaceWith(v); v.focus(); v.play().catch(() => {}); };
     blobUrl(b.dataset.v).then(go, () => go(b.dataset.v));
   });
