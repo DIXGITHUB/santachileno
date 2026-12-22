@@ -409,3 +409,15 @@ section p+p{margin-top:14px}
 .faq details[open]{background:rgba(255,255,255,.13);border-color:var(--gold-l)}
 .faq p{padding:0 20px 18px;opacity:.92}
 .hero h1{font-size:clamp(2.3rem,4.6vw,3.9rem)}
+/* GALERIA */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g{aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(74,9,18,.14);transition:transform .4s var(--spring)}
+.g img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.g:hover{transform:scale(1.03)}
+@media (max-width:960px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}}
+/* VIDEOS DE PRENSA */
+button.press{width:100%;padding:0;cursor:pointer;text-align:left}
+video.press{width:100%;background:#000;object-fit:contain}
+.press-play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:var(--red);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.press-play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;translate:3px 0}
+.press.loading .press-play{opacity:.5}
