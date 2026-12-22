@@ -448,3 +448,9 @@ video.press{width:100%;background:#000;object-fit:contain}
 .cream .stat strong,.cream .quote{color:var(--red-d)}
 .stat .count{font-size:inherit;opacity:1}
 .stat{display:grid;align-content:center}.stat span{line-height:1.4}
+/* Grupos de videos e Instagram */
+.mini-title{margin:44px 0 20px}
+.press-grid{grid-template-columns:repeat(auto-fit,minmax(230px,360px));justify-content:center}
+.press img{object-position:50% 30%}
+.ig-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;color:#fff;font-weight:800;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.ig-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}

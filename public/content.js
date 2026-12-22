@@ -12,6 +12,7 @@ window.SANTA = {
     { nombre: 'Municipalidad de Providencia', img: 'assets/img/evento-municipalidad-providencia.webp', pos: '25% 50%', descripcion: 'Santa en el escenario del encendido del árbol comunal.' },
     { nombre: 'Expresidente Gabriel Boric', img: 'assets/img/evento-expresidente-gabriel-boric.webp', descripcion: 'Encuentro navideño con el entonces Presidente de Chile.' },
     { nombre: 'CHV', img: 'assets/img/video-chv-noticias.webp', pos: '35% 50%', descripcion: 'Nota de CHV Noticias sobre los Viejitos Pascueros chilenos.' },
+    { nombre: 'TVN', img: 'assets/img/evento-tvn.webp', pos: '0% 50%', descripcion: 'Visita al canal junto a la Señora Claus, en vivo en pantalla.' },
     { nombre: 'Coca-Cola', img: 'assets/img/evento-coca-cola.webp', descripcion: 'Casa de Santa junto a la Señora Claus y sus duendes.' },
     { nombre: 'ToyCon', img: 'assets/img/evento-toycon.webp', pos: '62% 50%', descripcion: 'Recorrido entre los stands de la convención con un duende.' },
     { nombre: 'Premier Bolsa Mágica', img: 'assets/img/evento-premier-bolsa-magica.webp', pos: '80% 50%', descripcion: 'Santa en el estreno de la película navideña de Amazon Prime.' },
@@ -32,11 +33,22 @@ window.SANTA = {
     { img: 'assets/img/viejito-pascuero-santiago-cartas.webp', nombre: 'Santa Veraniego Verde', alt: 'Viejito Pascuero con traje de verano verde leyendo cartas' },
   ],
 
-  // Videos de "Como nos viste en…". video vacío = recuadro "Rellenar".
-  prensa: [
-    { titulo: 'TVN', video: 'assets/video/santa-chileno-tvn.mp4', img: 'assets/img/video-tvn.webp' },
-    { titulo: 'CHV Noticias', video: 'assets/video/santa-chileno-chv-noticias.mp4', img: 'assets/img/video-chv-noticias.webp' },
-    { titulo: 'Instagram', video: 'assets/video/santa-chileno-instagram.mp4', img: 'assets/img/video-instagram.webp' },
+  // Videos, por grupo. Cada grupo aparece con su título bajo el video principal.
+  videos: [
+    { titulo: 'Como nos viste en…', items: [
+      { titulo: 'TVN', video: 'assets/video/santa-chileno-tvn.mp4', img: 'assets/img/video-tvn.webp' },
+      { titulo: 'CHV Noticias', video: 'assets/video/santa-chileno-chv-noticias.mp4', img: 'assets/img/video-chv-noticias.webp' },
+      { titulo: 'Instagram', video: 'assets/video/santa-chileno-instagram.mp4', img: 'assets/img/video-instagram.webp' },
+    ] },
+    { titulo: 'Colaboraciones', items: [
+      { titulo: 'Acto de magia', video: 'assets/video/colaboracion-magia.mp4', img: 'assets/img/video-colaboracion-magia.webp' },
+      { titulo: 'Feliz Navidad con los Vengadores', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
+      { titulo: 'Santa por el centro de Santiago', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
+    ] },
+    { titulo: 'Cortometrajes y Publicidades', items: [
+      { titulo: 'Cortometraje', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
+      { titulo: 'Publicidad', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
+    ] },
   ],
 
   // Galería. alt = descripción corta de la foto.
