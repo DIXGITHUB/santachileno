@@ -222,7 +222,7 @@
     if (!ok) { note.textContent = 'Faltan datos para enviar la carta.'; return; }
     note.textContent = '';
     const fecha = f.fecha.split('-').reverse().join('-');
-    const msg = `Hola Santa Chileno, soy ${f.nombre}. Quiero cotizar disponibilidad.\n• Tipo de evento: ${f.tipo}\n• Fecha: ${fecha}\n• Comuna: ${f.comuna}` + (pack().length ? `\n• Cotización: Santa Chileno + ${pack().join(' + ')}` : '') + (f.mensaje.trim() ? `\n• Mensaje: ${f.mensaje.trim()}` : '');
+    const msg = `Hola Santa Chileno, soy ${f.nombre}. Quiero cotizar disponibilidad.\n• Tipo de evento: ${f.tipo}\n• Fecha: ${fecha}\n• Ciudad o comuna: ${f.comuna}` + (pack().length ? `\n• Cotización: Santa Chileno + ${pack().join(' + ')}` : '') + (f.mensaje.trim() ? `\n• Mensaje: ${f.mensaje.trim()}` : '');
     window.open(wa(msg), '_blank', 'noopener');
   });
   form.addEventListener('input', e => e.target.classList.remove('bad'));
