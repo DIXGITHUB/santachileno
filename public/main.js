@@ -25,7 +25,7 @@
   $('#carTrack').innerHTML = D.eventos.map((e, i) => `
     <article class="ev" data-i="${i}">
       <span class="ev-num">${String(i + 1).padStart(2, '0')}</span>
-      <div class="ev-img">${e.img ? `<img src="${esc(e.img)}" alt="Santa Chileno en ${esc(e.nombre)}" loading="lazy"${e.pos ? ` style="object-position:${esc(e.pos)}"` : ''}>` : ph('Rellenar foto')}</div>
+      <div class="ev-img">${e.img ? `<img src="${esc(e.img)}" alt="Santa Chileno, Viejito Pascuero, en ${esc(e.nombre)}" loading="lazy" decoding="async"${e.pos ? ` style="object-position:${esc(e.pos)}"` : ''}>` : ph('Rellenar foto')}</div>
       <h3>${esc(e.nombre)}</h3>
       <p class="${e.descripcion ? 'has' : ''}">${e.descripcion ? esc(e.descripcion) : 'Rellenar'}</p>
     </article>`).join('');
@@ -42,10 +42,26 @@
 
   $('#videoGroups').innerHTML = D.videos.map(g => `
     <h3 class="mini-title reveal">${esc(g.titulo)}</h3>
-    <div class="press-grid">${g.items.map((p, i) => `<button class="press reveal" style="--rd:${i * 90}ms" data-v="${esc(p.video)}" aria-label="Reproducir video: ${esc(p.titulo)}"><img src="${esc(p.img)}" alt="" loading="lazy"><i class="press-play"></i><b>${esc(p.titulo)}</b></button>`).join('')}</div>`).join('');
+    <div class="press-grid">${g.items.map((p, i) => `<button class="press reveal" style="--rd:${i * 90}ms" data-v="${esc(p.video)}" aria-label="Reproducir video: ${esc(p.titulo)}"><img src="${esc(p.img)}" alt="Video: ${esc(p.titulo)}" loading="lazy" decoding="async"><i class="press-play"></i><b>${esc(p.titulo)}</b></button>`).join('')}</div>`).join('');
 
   $('#gallery').innerHTML = D.galeria.map((g, i) => `
     <button class="g reveal" style="--rd:${i % 3 * 70}ms" data-i="${i}" aria-label="Ver foto: ${esc(g.alt)}"><img src="${esc(g.img)}" alt="${esc(g.alt)}" loading="lazy"${g.pos ? ` style="object-position:${esc(g.pos)}"` : ''}></button>`).join('');
+
+  // Datos de los videos para Google
+  const abs = p => 'https://santachileno.cl/' + p.split('?')[0];
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': D.videos.flatMap(g => g.items).map(v => ({
+    '@type': 'VideoObject', name: v.titulo.length < 16 ? 'Santa Chileno en ' + v.titulo : v.titulo, description: v.descripcion || v.titulo,
+    thumbnailUrl: abs(v.img), contentUrl: abs(v.video), uploadDate: '2026-12-22T00:00:00-03:00', publisher: { '@id': 'https://santachileno.cl/#negocio' } })) });
+  document.head.append(ld);
+
+  // Google Analytics (solo si hay ID en content.js)
+  if (/^G-[A-Z0-9]+$/.test(D.analytics || '')) {
+    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + D.analytics; document.head.append(g);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', D.analytics);
+    document.addEventListener('click', e => { const a = e.target.closest('a[href*="wa.me"],a[href*="instagram.com"]'); if (a) gtag('event', a.href.includes('wa.me') ? 'clic_whatsapp' : 'clic_instagram'); });
+  }
 
   const baseMsg = 'Hola Santa Chileno, quiero cotizar disponibilidad para un evento.';
   $('#waFloat').href = wa(baseMsg);
