@@ -1,4 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://santachileno.cl/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://santachileno.cl/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santa-chileno-traje-rojo.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-banco-falabella.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-municipalidad-providencia.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-expresidente-gabriel-boric.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/video-chv-noticias.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-tvn.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-coca-cola.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-toycon.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-premier-bolsa-magica.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-comic-con-chile.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-afp-modelo.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-minera-el-abra.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-minera-centinela.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/evento-ducasse.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-clasico.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-capa-roja.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-campana.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-capa-chaleco-verde.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-chaleco-verde.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-verano.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/viejito-pascuero-santiago-cartas.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-santa-en-avion.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-santa-con-vengadores.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-santa-verano-mascota.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-banco-falabella-oficina.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-el-mercurio.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-santa-y-spiderman.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-show-al-aire-libre.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-san-nicolas.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-santa-y-duende.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/galeria-santa-y-personaje-amarillo.webp</image:loc></image:image>
+    <image:image><image:loc>https://santachileno.cl/assets/img/senora-claus-y-santa-chileno.webp</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-poster.webp</video:thumbnail_loc><video:title>Santa Chileno: un Santa Claus de alto realismo</video:title><video:description>Presentación de Santa Chileno, Viejito Pascuero profesional para eventos y empresas en Chile.</video:description><video:content_loc>https://santachileno.cl/assets/video/santa-video.mp4</video:content_loc><video:duration>65</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-tvn.webp</video:thumbnail_loc><video:title>Santa Chileno en TVN</video:title><video:description>Santa Chileno y la Señora Claus de visita en TVN, en vivo en pantalla.</video:description><video:content_loc>https://santachileno.cl/assets/video/santa-chileno-tvn.mp4</video:content_loc><video:duration>84</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-chv-noticias.webp</video:thumbnail_loc><video:title>Santa Chileno en CHV Noticias</video:title><video:description>Nota de CHV Noticias sobre los Viejitos Pascueros chilenos, con Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/santa-chileno-chv-noticias.mp4</video:content_loc><video:duration>89</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-instagram.webp</video:thumbnail_loc><video:title>Santa Chileno en Instagram</video:title><video:description>Santa Chileno y Spiderman preguntan qué te gustaría de regalo esta Navidad.</video:description><video:content_loc>https://santachileno.cl/assets/video/santa-chileno-instagram.mp4</video:content_loc><video:duration>6</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-colaboracion-magia.webp</video:thumbnail_loc><video:title>Colaboración: Magia navideña con Santa</video:title><video:description>Santa Chileno participa en un acto de magia navideña.</video:description><video:content_loc>https://santachileno.cl/assets/video/colaboracion-magia.mp4</video:content_loc><video:duration>52</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-colaboracion-vengadores.webp</video:thumbnail_loc><video:title>Colaboración: Saludo navideño junto a los Vengadores</video:title><video:description>Saludo de Navidad de Santa Chileno junto a personajes de los Vengadores.</video:description><video:content_loc>https://santachileno.cl/assets/video/colaboracion-vengadores.mp4</video:content_loc><video:duration>20</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-colaboracion-centro.webp</video:thumbnail_loc><video:title>Colaboración: Recorrido por el centro de Santiago</video:title><video:description>Santa Chileno recorre el centro de Santiago saludando a la gente.</video:description><video:content_loc>https://santachileno.cl/assets/video/colaboracion-centro.mp4</video:content_loc><video:duration>20</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-colaboracion-toycon.webp</video:thumbnail_loc><video:title>Colaboración: Participación en ToyCon</video:title><video:description>Santa Chileno en la convención ToyCon, entre stands y coleccionistas.</video:description><video:content_loc>https://santachileno.cl/assets/video/colaboracion-toycon.mp4</video:content_loc><video:duration>43</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-colaboracion-radio-activa.webp</video:thumbnail_loc><video:title>Colaboración: Santa en Radio Activa</video:title><video:description>Entrevista de Radio Activa 92.5 a Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/colaboracion-radio-activa.mp4</video:content_loc><video:duration>51</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-colaboracion-once-stream.webp</video:thumbnail_loc><video:title>Colaboración: Invitado en Once Stream</video:title><video:description>Santa Chileno como invitado en el programa Once Stream.</video:description><video:content_loc>https://santachileno.cl/assets/video/colaboracion-once-stream.mp4</video:content_loc><video:duration>71</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-cortometraje.webp</video:thumbnail_loc><video:title>Cortometraje: Mandaloriano, Grogu y la Navidad</video:title><video:description>Cortometraje navideño con Santa Chileno, el Mandaloriano y Grogu.</video:description><video:content_loc>https://santachileno.cl/assets/video/cortometraje.mp4</video:content_loc><video:duration>62</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-cortometraje-dr-hernan-choque.webp</video:thumbnail_loc><video:title>Cortometraje con el Dr. Hernán Choque</video:title><video:description>Cortometraje de Navidad: un dentista encuentra una carta de su pasado. Con Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/cortometraje-dr-hernan-choque.mp4</video:content_loc><video:duration>203</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-publicidad.webp</video:thumbnail_loc><video:title>Publicidad NowasCantina</video:title><video:description>Publicidad navideña de NowasCantina con Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/publicidad.mp4</video:content_loc><video:duration>50</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-publicidad-banco-falabella.webp</video:thumbnail_loc><video:title>Publicidad Banco Falabella con Santa Chileno</video:title><video:description>Publicidad navideña de Banco Falabella con Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/publicidad-banco-falabella.mp4</video:content_loc><video:duration>33</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-publicidad-nice-one-asus.webp</video:thumbnail_loc><video:title>Publicidad Nice One · ASUS</video:title><video:description>Publicidad navideña de Nice One y ASUS con Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/publicidad-nice-one-asus.mp4</video:content_loc><video:duration>32</video:duration></video:video>
+    <video:video><video:thumbnail_loc>https://santachileno.cl/assets/img/video-publicidad-incantum.webp</video:thumbnail_loc><video:title>Publicidad Incantum</video:title><video:description>Publicidad navideña de Incantum con Santa Chileno.</video:description><video:content_loc>https://santachileno.cl/assets/video/publicidad-incantum.mp4</video:content_loc><video:duration>34</video:duration></video:video>
+  </url>
 </urlset>

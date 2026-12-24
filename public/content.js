@@ -4,6 +4,8 @@ window.SANTA = {
   whatsapp: '56990575137',
   correo: 'infosantachileno@gmail.com',
   instagram: 'santachileno',
+  // Google Analytics: pega aquí el ID de medición (empieza con G-). Vacío = sin medición.
+  analytics: '',
 
   // El orden de esta lista es el orden del carrusel (primero los más importantes).
   eventos: [
@@ -38,28 +40,29 @@ window.SANTA = {
     { img: 'assets/img/viejito-pascuero-santiago-cartas.webp', nombre: 'Santa Veraniego Verde', alt: 'Viejito Pascuero con traje de verano verde leyendo cartas' },
   ],
 
-  // Videos, por grupo. Cada grupo aparece con su título bajo el video principal.
+  // Videos, por grupo. descripcion = texto para Google (no se muestra en la tarjeta).
+  // Cada grupo aparece con su título bajo el video principal.
   videos: [
     { titulo: 'Como nos viste en…', items: [
-      { titulo: 'TVN', video: 'assets/video/santa-chileno-tvn.mp4', img: 'assets/img/video-tvn.webp' },
-      { titulo: 'CHV Noticias', video: 'assets/video/santa-chileno-chv-noticias.mp4', img: 'assets/img/video-chv-noticias.webp' },
-      { titulo: 'Instagram', video: 'assets/video/santa-chileno-instagram.mp4', img: 'assets/img/video-instagram.webp' },
+      { titulo: 'TVN', descripcion: 'Santa Chileno y la Señora Claus de visita en TVN, en vivo en pantalla.', video: 'assets/video/santa-chileno-tvn.mp4', img: 'assets/img/video-tvn.webp' },
+      { titulo: 'CHV Noticias', descripcion: 'Nota de CHV Noticias sobre los Viejitos Pascueros chilenos, con Santa Chileno.', video: 'assets/video/santa-chileno-chv-noticias.mp4', img: 'assets/img/video-chv-noticias.webp' },
+      { titulo: 'Instagram', descripcion: 'Santa Chileno y Spiderman preguntan qué te gustaría de regalo esta Navidad.', video: 'assets/video/santa-chileno-instagram.mp4', img: 'assets/img/video-instagram.webp' },
     ] },
     { titulo: 'Colaboraciones', items: [
-      { titulo: 'Colaboración: Magia navideña con Santa', video: 'assets/video/colaboracion-magia.mp4', img: 'assets/img/video-colaboracion-magia.webp' },
-      { titulo: 'Colaboración: Saludo navideño junto a los Vengadores', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
-      { titulo: 'Colaboración: Recorrido por el centro de Santiago', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
-      { titulo: 'Colaboración: Participación en ToyCon', video: 'assets/video/colaboracion-toycon.mp4', img: 'assets/img/video-colaboracion-toycon.webp' },
-      { titulo: 'Colaboración: Santa en Radio Activa', video: 'assets/video/colaboracion-radio-activa.mp4?v=2', img: 'assets/img/video-colaboracion-radio-activa.webp' },
-      { titulo: 'Colaboración: Invitado en Once Stream', video: 'assets/video/colaboracion-once-stream.mp4', img: 'assets/img/video-colaboracion-once-stream.webp' },
+      { titulo: 'Colaboración: Magia navideña con Santa', descripcion: 'Santa Chileno participa en un acto de magia navideña.', video: 'assets/video/colaboracion-magia.mp4', img: 'assets/img/video-colaboracion-magia.webp' },
+      { titulo: 'Colaboración: Saludo navideño junto a los Vengadores', descripcion: 'Saludo de Navidad de Santa Chileno junto a personajes de los Vengadores.', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
+      { titulo: 'Colaboración: Recorrido por el centro de Santiago', descripcion: 'Santa Chileno recorre el centro de Santiago saludando a la gente.', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
+      { titulo: 'Colaboración: Participación en ToyCon', descripcion: 'Santa Chileno en la convención ToyCon, entre stands y coleccionistas.', video: 'assets/video/colaboracion-toycon.mp4', img: 'assets/img/video-colaboracion-toycon.webp' },
+      { titulo: 'Colaboración: Santa en Radio Activa', descripcion: 'Entrevista de Radio Activa 92.5 a Santa Chileno.', video: 'assets/video/colaboracion-radio-activa.mp4?v=2', img: 'assets/img/video-colaboracion-radio-activa.webp' },
+      { titulo: 'Colaboración: Invitado en Once Stream', descripcion: 'Santa Chileno como invitado en el programa Once Stream.', video: 'assets/video/colaboracion-once-stream.mp4', img: 'assets/img/video-colaboracion-once-stream.webp' },
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
-      { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
-      { titulo: 'Cortometraje con el Dr. Hernán Choque', video: 'assets/video/cortometraje-dr-hernan-choque.mp4', img: 'assets/img/video-cortometraje-dr-hernan-choque.webp' },
-      { titulo: 'Publicidad NowasCantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
-      { titulo: 'Publicidad Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
-      { titulo: 'Publicidad Nice One · ASUS', video: 'assets/video/publicidad-nice-one-asus.mp4', img: 'assets/img/video-publicidad-nice-one-asus.webp' },
-      { titulo: 'Publicidad Incantum', video: 'assets/video/publicidad-incantum.mp4', img: 'assets/img/video-publicidad-incantum.webp' },
+      { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', descripcion: 'Cortometraje navideño con Santa Chileno, el Mandaloriano y Grogu.', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
+      { titulo: 'Cortometraje con el Dr. Hernán Choque', descripcion: 'Cortometraje de Navidad: un dentista encuentra una carta de su pasado. Con Santa Chileno.', video: 'assets/video/cortometraje-dr-hernan-choque.mp4', img: 'assets/img/video-cortometraje-dr-hernan-choque.webp' },
+      { titulo: 'Publicidad NowasCantina', descripcion: 'Publicidad navideña de NowasCantina con Santa Chileno.', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
+      { titulo: 'Publicidad Banco Falabella con Santa Chileno', descripcion: 'Publicidad navideña de Banco Falabella con Santa Chileno.', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
+      { titulo: 'Publicidad Nice One · ASUS', descripcion: 'Publicidad navideña de Nice One y ASUS con Santa Chileno.', video: 'assets/video/publicidad-nice-one-asus.mp4', img: 'assets/img/video-publicidad-nice-one-asus.webp' },
+      { titulo: 'Publicidad Incantum', descripcion: 'Publicidad navideña de Incantum con Santa Chileno.', video: 'assets/video/publicidad-incantum.mp4', img: 'assets/img/video-publicidad-incantum.webp' },
     ] },
   ],
 
