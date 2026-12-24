@@ -29,9 +29,11 @@ window.SANTA = {
   ],
 
   vestuarios: [
-    { img: 'assets/img/viejito-pascuero-santiago-clasico.webp', nombre: 'Santa Clásico', alt: 'Viejito Pascuero con traje rojo clásico' },
+    { img: 'assets/img/viejito-pascuero-santiago-clasico.webp?v=2', nombre: 'Santa Clásico', alt: 'Viejito Pascuero con traje rojo clásico' },
     { img: 'assets/img/viejito-pascuero-santiago-capa-roja.webp', nombre: 'Santa Capa Roja', alt: 'Santa Claus con capa roja larga' },
     { img: 'assets/img/viejito-pascuero-santiago-campana.webp', nombre: 'Santa Chaleco Rojo', alt: 'Santa Claus con chaleco rojo tocando la campana' },
+    { img: 'assets/img/viejito-pascuero-santiago-capa-chaleco-verde.webp', nombre: 'Santa Capa y Chaleco Verde', alt: 'Viejito Pascuero con capa roja y chaleco verde' },
+    { img: 'assets/img/viejito-pascuero-santiago-chaleco-verde.webp', nombre: 'Santa Chaleco Verde', alt: 'Santa Claus con chaleco verde y camisa navideña' },
     { img: 'assets/img/viejito-pascuero-santiago-verano.webp', nombre: 'Santa Veraniego Rojo', alt: 'Santa Claus con traje de verano rojo' },
     { img: 'assets/img/viejito-pascuero-santiago-cartas.webp', nombre: 'Santa Veraniego Verde', alt: 'Viejito Pascuero con traje de verano verde leyendo cartas' },
   ],
@@ -53,6 +55,7 @@ window.SANTA = {
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
       { titulo: 'Cortometraje: Mandaloriano, Grogu y la Navidad', video: 'assets/video/cortometraje.mp4', img: 'assets/img/video-cortometraje.webp' },
+      { titulo: 'Cortometraje con el Dr. Hernán Choque', video: 'assets/video/cortometraje-dr-hernan-choque.mp4', img: 'assets/img/video-cortometraje-dr-hernan-choque.webp' },
       { titulo: 'Publicidad NowasCantina', video: 'assets/video/publicidad.mp4', img: 'assets/img/video-publicidad.webp' },
       { titulo: 'Publicidad Banco Falabella con Santa Chileno', video: 'assets/video/publicidad-banco-falabella.mp4', img: 'assets/img/video-publicidad-banco-falabella.webp' },
       { titulo: 'Publicidad Nice One · ASUS', video: 'assets/video/publicidad-nice-one-asus.mp4', img: 'assets/img/video-publicidad-nice-one-asus.webp' },
