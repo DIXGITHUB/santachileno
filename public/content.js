@@ -50,7 +50,7 @@ window.SANTA = {
       { titulo: 'Colaboración: Saludo navideño junto a los Vengadores', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
       { titulo: 'Colaboración: Recorrido por el centro de Santiago', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
       { titulo: 'Colaboración: Participación en ToyCon', video: 'assets/video/colaboracion-toycon.mp4', img: 'assets/img/video-colaboracion-toycon.webp' },
-      { titulo: 'Colaboración: Santa en Radio Activa', video: 'assets/video/colaboracion-radio-activa.mp4', img: 'assets/img/video-colaboracion-radio-activa.webp' },
+      { titulo: 'Colaboración: Santa en Radio Activa', video: 'assets/video/colaboracion-radio-activa.mp4?v=2', img: 'assets/img/video-colaboracion-radio-activa.webp' },
       { titulo: 'Colaboración: Invitado en Once Stream', video: 'assets/video/colaboracion-once-stream.mp4', img: 'assets/img/video-colaboracion-once-stream.webp' },
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
