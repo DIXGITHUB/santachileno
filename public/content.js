@@ -5,7 +5,7 @@ window.SANTA = {
   correo: 'infosantachileno@gmail.com',
   instagram: 'santachileno',
   // Google Analytics: pega aquí el ID de medición (empieza con G-). Vacío = sin medición.
-  analytics: '',
+  analytics: 'G-7CXVCPLRVW',
 
   // El orden de esta lista es el orden del carrusel (primero los más importantes).
   eventos: [
