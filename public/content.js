@@ -53,7 +53,7 @@ window.SANTA = {
       { titulo: 'Colaboración: Saludo navideño junto a los Vengadores', descripcion: 'Saludo de Navidad de Santa Chileno junto a personajes de los Vengadores.', video: 'assets/video/colaboracion-vengadores.mp4', img: 'assets/img/video-colaboracion-vengadores.webp' },
       { titulo: 'Colaboración: Recorrido por el centro de Santiago', descripcion: 'Santa Chileno recorre el centro de Santiago saludando a la gente.', video: 'assets/video/colaboracion-centro.mp4', img: 'assets/img/video-colaboracion-centro.webp' },
       { titulo: 'Colaboración: Participación en ToyCon', descripcion: 'Santa Chileno en la convención ToyCon, entre stands y coleccionistas.', video: 'assets/video/colaboracion-toycon.mp4', img: 'assets/img/video-colaboracion-toycon.webp' },
-      { titulo: 'Colaboración: Santa en Radio Activa', descripcion: 'Entrevista de Radio Activa 92.5 a Santa Chileno.', video: 'assets/video/colaboracion-radio-activa.mp4?v=2', img: 'assets/img/video-colaboracion-radio-activa.webp' },
+      { titulo: 'Colaboración: Santa en Radio Activa', descripcion: 'Entrevista de Radio Activa 92.5 a Santa Chileno.', video: 'assets/video/colaboracion-radio-activa.mp4?v=3', img: 'assets/img/video-colaboracion-radio-activa.webp' },
       { titulo: 'Colaboración: Invitado en Once Stream', descripcion: 'Santa Chileno como invitado en el programa Once Stream.', video: 'assets/video/colaboracion-once-stream.mp4', img: 'assets/img/video-colaboracion-once-stream.webp' },
     ] },
     { titulo: 'Cortometrajes y Publicidades', items: [
