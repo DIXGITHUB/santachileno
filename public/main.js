@@ -66,7 +66,7 @@
   const baseMsg = 'Hola Santa Chileno, quiero cotizar disponibilidad para un evento.';
   $('#waFloat').href = wa(baseMsg);
   $('#cMail').href = 'mailto:' + D.correo; $('#cMailT').textContent = D.correo;
-  $('#cIg').href = 'https://instagram.com/' + D.instagram; $('#cIgT').textContent = '@' + D.instagram;
+  $('#cIg').href = 'https://www.instagram.com/' + D.instagram + '/'; $('#cIgT').textContent = '@' + D.instagram;
   $('#formBtn').disabled = false;
   $('#year').textContent = new Date().getFullYear();
 

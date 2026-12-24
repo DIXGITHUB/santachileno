@@ -283,6 +283,12 @@ section p+p{margin-top:14px}
 .ci{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#3a1a05;flex:none;transition:transform .5s var(--spring)}
 .ci svg{width:22px;height:22px}
 .contact-list a:hover .ci{transform:rotate(-14deg) scale(1.12)}
+.contact-list a{cursor:pointer}
+.contact-list .go{margin-left:auto;font-style:normal;font-size:1.3rem;font-weight:800}
+.contact-list .ig-link{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border:2px solid rgba(255,255,255,.55);box-shadow:0 10px 26px rgba(220,39,67,.4)}
+.contact-list .ig-link:hover{background:linear-gradient(45deg,#f6a04a,#e53a56 50%,#cf2a9c);border-color:#fff}
+.contact-list .ig-link .ci{background:#fff;color:#dc2743}
+.contact-list .ig-link small{opacity:1}
 .contact-list small{display:block;opacity:.7;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
 .letter{position:relative;background:var(--paper);color:var(--ink);padding:34px 30px 28px;border-radius:14px;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.4);border:10px solid transparent;border-image:repeating-linear-gradient(135deg,#d5202f 0 12px,#fff 12px 24px,#1c7a4f 24px 36px,#fff 36px 48px) 10}
 .letter h3{font-size:1.9rem;color:var(--red-d)}
